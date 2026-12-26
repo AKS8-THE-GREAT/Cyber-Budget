@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber risk budget planner</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#17263a;font:15px/1.5 system-ui;--accent:#007465}
+main{max-width:1120px;margin:auto;padding:36px 22px}header,article,.line{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header{font-weight:700;font-size:13px;letter-spacing:1px}header span{background:white;border:1px solid #dae0e8;padding:6px 12px;border-radius:20px;font-size:11px}
+h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.045em;margin:25px 0 0}p{color:#53657a;margin:4px 0 20px}
+article{background:#13253b;color:white;padding:24px;border-radius:16px}label{flex:1;min-width:200px}output{float:right;font-weight:bold;color:#9ef1d8}input{display:block;width:100%;accent-color:#7be6ca;margin:12px 0 0}
+section,.card{background:white;border:1px solid #dfe4e9;border-radius:15px;padding:20px;margin:16px 0}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{margin-bottom:0;color:#53657a;font-size:14px}
+strong{display:block;color:var(--accent);font-size:clamp(22px,2.5vw,30px);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+h2{font-size:19px;margin:0 0 10px}button{background:var(--accent);color:white;border:0;border-radius:8px;font:inherit;cursor:pointer;padding:9px 15px}
+article button{background:#334961}#table{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+td,th{padding:11px 10px;border-bottom:1px solid #edf0f4}th{font-size:12px;color:#53657a}small{color:#546579}
+.track{background:#e9edf1;border-radius:5px;overflow:hidden;height:10px;margin:6px 0 15px}.track div{background:var(--accent);height:100%}
+@media(max-width:750px){#stats{grid-template-columns:1fr 1fr}main{padding:18px 12px}.card{padding:12px}section{padding:15px}}
+</style>
+<main>
+<header>02 / SECURITY ECONOMICS <span>SYNTHETIC DATA</span></header>
+<h1>Cyber risk budget planner</h1><p>Find the controls with the highest expected net benefit within your annual budget.</p>
+<article><label>Annual budget <output id="spend"></output><input id="budget" type="range" min="0" step="1"></label><label>Incident frequency <output id="freq"></output><input id="scale" type="range" min="25" max="200" step="5"></label><button id="reset">Reset</button></article>
+<div id="stats" aria-live="polite"></div>
+<section><h2>Annual loss exposure by scenario</h2><div id="chart"></div><small id="note"></small></section>
+<section><div class="line"><h2>Control decisions</h2><button id="download">Export CSV</button></div><div id="table"></div></section>
+<small>Expected values use illustrative assumptions. Each scenario has one independent control. Results exclude correlated events and implementation delays.</small>
+</main>
+<script src="data.js"></script><script src="app.js"></script></html>

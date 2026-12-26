@@ -1,0 +1,7 @@
+scenario,events_per_year,loss_inr,control,cost_inr,reduction
+Payment diversion,0.8,1200000,Dual approvals,180000,0.65
+Service outage,1.5,420000,Failover testing,110000,0.55
+Account compromise,3,160000,Access hardening,85000,0.60
+Data disclosure,0.25,4200000,Data minimisation,320000,0.65
+Backup failure,0.5,1500000,Restore drills,145000,0.70
+Vendor interruption,0.7,650000,Alternate supplier,195000,0.45
